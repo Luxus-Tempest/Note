@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Precision Design Tokens ────────────────────────────── */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Stealth Dark Mode (#0a0a0a) */
+  --bg-base: #0a0a0a;
+  --bg-surface: #111111;
+  --bg-elevated: #161616;
+  --bg-hover: rgba(255, 255, 255, 0.03);
+  --bg-selection: rgba(255, 255, 255, 0.08);
+
+  /* Precision Text */
+  --text-primary: #ededed;
+  --text-secondary: #888888;
+  --text-tertiary: #555555;
+  --text-placeholder: #333333;
+
+  /* Borders (Hyper-thin) */
+  --border: rgba(255, 255, 255, 0.05);
+  --border-focus: rgba(255, 255, 255, 0.15);
+
+  /* Accent (High Contrast Neutral) */
+  --accent: #e2e2e2;
+  --accent-hover: #ffffff;
+  
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows (Precision Depth) */
+  --shadow-sm: 0 0 0 1px rgba(255,255,255,0.03), 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-lg: 0 0 0 1px rgba(255,255,255,0.05), 0 16px 32px rgba(0,0,0,0.6);
+  --shadow-palette: 0 0 0 1px rgba(255,255,255,0.08), 0 24px 64px rgba(0,0,0,0.7);
+}
+
+/* ─── Pure Light Mode ─────────────────────────────────────── */
+.light {
+  --bg-base: #ffffff;
+  --bg-surface: #fafafa;
+  --bg-elevated: #f4f4f5;
+  --bg-hover: rgba(0, 0, 0, 0.03);
+  --bg-selection: rgba(0, 0, 0, 0.05);
+
+  --text-primary: #171717;
+  --text-secondary: #737373;
+  --text-tertiary: #a3a3a3;
+  
+  --border: rgba(0, 0, 0, 0.06);
+  --accent: #171717;
+  
+  --shadow-lg: 0 0 0 1px rgba(0,0,0,0.05), 0 16px 48px rgba(0,0,0,0.1);
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-selection: var(--bg-selection);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+}
+
+/* ─── Visual Silence (Scrollbar) ────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* ─── Nexus Editor: High Fidelity Typography ───────────── */
+.nexus-editor {
+  outline: none;
+  font-size: 16px;
+  color: #d1d1d1;
+}
+
+.nexus-editor h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+}
+
+.nexus-editor h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #eeeeee;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.nexus-editor p {
+  margin-bottom: 1.25rem;
+  color: #afafaf;
+}
+
+/* ─── Block Handles ────────────────────────────────────── */
+.block-handle {
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+}
+.group:hover .block-handle {
+  opacity: 1;
+}
+
+/* ─── Code Blocks ───────────────────────────────────────── */
+.nexus-editor pre {
+  background: #111111 !important;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 2rem 0;
+  font-family: var(--font-mono);
+}
+
+/* ─── Tables ────────────────────────────────────────────── */
+.nexus-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111111;
+}
+
+.nexus-table th {
+  background: rgba(255,255,255,0.02);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nexus-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  font-size: 13px;
+}
+
+/* ─── Selection / Focus ─────────────────────────────────── */
+::selection {
+  background: rgba(255,255,255,0.1);
+  color: #ffffff;
+}
+
+.glass {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+}

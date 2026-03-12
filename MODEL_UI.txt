@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Precision Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-surface: #111111;
+            --text-primary: #ededed;
+            --text-secondary: #888888;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-hover: rgba(255, 255, 255, 0.1);
+            --accent: #e2e2e2;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Syntax Highlighting Colors (Subtle/Precision style) */
+        .token-keyword { color: #ff7b72; }
+        .token-function { color: #d2a8ff; }
+        .token-string { color: #a5d6ff; }
+        .token-comment { color: #8b949e; }
+        .token-property { color: #79c0ff; }
+        .token-punctuation { color: #c9d1d9; }
+
+        /* Smooth reveal for block handles */
+        .block-handle {
+            transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Subtle Glow */
+        .glow-effect {
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 16px 32px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased selection:bg-neutral-800 selection:text-white">
+
+    <!-- Sidebar (Collapsible concept) -->
+    <aside class="w-60 border-r border-white/[0.05] bg-[#0a0a0a] flex-shrink-0 hidden md:flex flex-col">
+        <!-- Header -->
+        <div class="h-12 flex items-center px-4 border-b border-white/[0.05] justify-between">
+            <div class="flex items-center gap-2 text-neutral-200">
+                <div class="w-5 h-5 rounded-[4px] bg-white text-black flex items-center justify-center font-semibold text-xs tracking-tighter">N</div>
+                <span class="text-sm font-medium tracking-tight">NEXUS</span>
+            </div>
+            <button class="text-neutral-500 hover:text-neutral-300 transition-colors">
+                <iconify-icon icon="solar:sidebar-minimalistic-linear" width="16"></iconify-icon>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex-1 overflow-y-auto py-4 px-2 space-y-6">
+            <div class="">
+                <div class="px-2 text-xs font-medium text-neutral-600 mb-2 uppercase tracking-widest">Workspace</div>
+                <ul class="space-y-0.5">
+                    <li class="">
+                        <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-sm text-neutral-400 hover:text-neutral-100 hover:bg-white/[0.03] transition-colors">
+                            <iconify-icon icon="solar:folder-with-files-linear" width="16"></iconify-icon>
+                            Engineering
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-sm text-neutral-400 hover:text-neutral-100 hover:bg-white/[0.03] transition-colors">
+                            <iconify-icon icon="solar:pen-new-square-linear" width="16"></iconify-icon>
+                            Design Specs
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="">
+                <div class="px-2 text-xs font-medium text-neutral-600 mb-2 uppercase tracking-widest">Recent</div>
+                <ul class="space-y-0.5">
+                    <li class="">
+                        <a href="#" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-sm bg-white/[0.05] text-neutral-100 transition-colors">
+                            <iconify-icon icon="solar:document-text-linear" width="16"></iconify-icon>
+                            Next-Gen Architecture
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="#" class="flex items-center gap-2 hover:text-neutral-200 hover:bg-white/[0.03] transition-colors text-sm text-neutral-500 rounded-md pt-1.5 pr-2 pb-1.5 pl-2">
+                            <iconify-icon icon="solar:database-linear" width="16"></iconify-icon>
+                            User Schema V2
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- User Footer -->
+        <div class="p-3 border-t border-white/[0.05]">
+            <button class="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-sm text-neutral-400 hover:bg-white/[0.03] transition-colors">
+                <div class="w-5 h-5 rounded-full bg-neutral-800 flex items-center justify-center text-xs">J</div>
+                <span class="flex-1 text-left">johndoe@nexus.io</span>
+                <iconify-icon icon="solar:alt-arrow-up-linear" width="14"></iconify-icon>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col relative overflow-hidden bg-[#0a0a0a]">
+        
+        <!-- Top Bar / Breadcrumbs -->
+        <header class="h-12 flex items-center justify-between px-6 z-10 sticky top-0 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-transparent transition-all">
+            <div class="flex items-center gap-2 text-sm text-neutral-500">
+                <span class="hover:text-neutral-300 cursor-pointer transition-colors">Nexus</span>
+                <span class="text-neutral-700">/</span>
+                <span class="hover:text-neutral-300 cursor-pointer transition-colors">Engineering</span>
+                <span class="text-neutral-700">/</span>
+                <span class="text-neutral-200">Next-Gen Architecture</span>
+            </div>
+            <div class="flex items-center gap-4 text-neutral-500">
+                <span class="text-xs">Edited 2 min ago</span>
+                <div class="w-px h-4 bg-white/10"></div>
+                <button class="hover:text-neutral-200 transition-colors"><iconify-icon icon="solar:menu-dots-linear" width="18"></iconify-icon></button>
+            </div>
+        </header>
+
+        <!-- Editor Scrollable Area -->
+        <div class="flex-1 overflow-y-auto pb-40">
+            <article class="lg:px-12 max-w-[760px] mr-auto ml-auto pt-20 pr-6 pl-6">
+                
+                <!-- H1 Block -->
+                <div class="group relative flex items-start -ml-8 mb-8">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center pt-2 opacity-0 group-hover:opacity-100 block-handle">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:menu-dots-vertical-linear" width="16"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-neutral-400 mb-2">
+                            <iconify-icon icon="solar:cpu-bolt-linear" width="32"></iconify-icon>
+                        </div>
+                        <h1 class="lg:text-5xl leading-tight outline-none text-4xl font-semibold text-white tracking-tighter" contenteditable="true">
+                            Next-Gen Architecture
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Paragraph Block with Floating Toolbar Simulation -->
+                <div class="group relative flex items-start -ml-8 mb-6">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle pt-1">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors cursor-grab"><iconify-icon icon="solar:hamburger-menu-linear" width="14"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1 relative">
+                        <!-- Floating Context Menu Mockup -->
+                        <div class="absolute -top-10 left-32 z-50 flex items-center gap-1 bg-[#1a1a1a] border border-white/10 rounded-lg px-2 py-1.5 glow-effect">
+                            <button class="p-1 rounded text-white bg-white/10 hover:bg-white/20 transition-colors"><iconify-icon icon="solar:text-bold-linear" width="16"></iconify-icon></button>
+                            <button class="p-1 rounded text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"><iconify-icon icon="solar:text-italic-linear" width="16"></iconify-icon></button>
+                            <div class="w-px h-4 bg-white/10 mx-1"></div>
+                            <button class="p-1 rounded text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"><iconify-icon icon="solar:link-linear" width="16"></iconify-icon></button>
+                            <button class="hover:text-white hover:bg-white/10 transition-colors text-neutral-400 rounded pt-1 pr-1 pb-1 pl-1"><iconify-icon icon="solar:code-square-linear" width="16" class=""></iconify-icon></button>
+                        </div>
+
+                        <p class="leading-[1.7] outline-none text-base text-neutral-300" contenteditable="true">
+                            L'objectif principal de la refonte du moteur interne est d'atteindre une latence quasi-nulle lors de la manipulation des nœuds. L'approche basée sur <span class="bg-blue-500/20 text-blue-200 rounded px-1 -mx-1 selection:bg-blue-500/40">ProseMirror</span> permet de conserver un arbre d'état immuable, essentiel pour implémenter la synchronisation CRDT en local-first.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- List/Checkbox Block -->
+                <div class="group relative flex items-start -ml-8 mb-2">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle pt-1">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors cursor-grab"><iconify-icon icon="solar:hamburger-menu-linear" width="14"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1 flex items-start gap-3">
+                        <div class="relative flex items-center justify-center mt-1.5">
+                            <input type="checkbox" id="task1" checked="" class="peer sr-only">
+                            <div class="w-4 h-4 border border-white/20 rounded-[4px] peer-checked:bg-white peer-checked:border-white transition-all duration-150 flex items-center justify-center cursor-pointer">
+                                <iconify-icon icon="solar:check-read-linear" width="12" class="text-black opacity-0 peer-checked:opacity-100 transition-opacity duration-150"></iconify-icon>
+                            </div>
+                            <label for="task1" class="absolute inset-0 cursor-pointer"></label>
+                        </div>
+                        <p class="text-base text-neutral-500 line-through leading-[1.7] outline-none" contenteditable="true">Migrer le store d'état vers Yjs pour la collaboration.</p>
+                    </div>
+                </div>
+                
+                <div class="group relative flex items-start -ml-8 mb-8">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle pt-1">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors cursor-grab"><iconify-icon icon="solar:hamburger-menu-linear" width="14"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1 flex items-start gap-3">
+                        <div class="relative flex items-center justify-center mt-1.5">
+                            <input type="checkbox" id="task2" class="peer sr-only">
+                            <div class="w-4 h-4 border border-white/20 rounded-[4px] peer-checked:bg-white peer-checked:border-white transition-all duration-150 flex items-center justify-center cursor-pointer hover:border-white/50">
+                                <iconify-icon icon="solar:check-read-linear" width="12" class="text-black opacity-0 peer-checked:opacity-100 transition-opacity duration-150"></iconify-icon>
+                            </div>
+                            <label for="task2" class="absolute inset-0 cursor-pointer"></label>
+                        </div>
+                        <p class="text-base text-neutral-300 leading-[1.7] outline-none" contenteditable="true">Implémenter le parsing auto pour les formats tabulaires collés depuis le presse-papier.</p>
+                    </div>
+                </div>
+
+                <!-- Code Block -->
+                <div class="group relative flex items-start -ml-8 mb-8">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle pt-3">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors cursor-grab"><iconify-icon icon="solar:hamburger-menu-linear" width="14"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1 bg-[#111111] border border-white/[0.05] rounded-xl overflow-hidden selection:bg-neutral-700">
+                        <div class="flex items-center justify-between px-4 py-2 border-b border-white/[0.05] bg-[#0a0a0a]/50">
+                            <span class="text-xs font-mono text-neutral-500">typescript</span>
+                            <button class="text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1 text-xs">
+                                <iconify-icon icon="solar:copy-linear" width="14"></iconify-icon>
+                                Copy
+                            </button>
+                        </div>
+                        <div class="p-4 overflow-x-auto text-sm font-mono leading-relaxed text-neutral-300">
+<pre class=""><code class=""><span class="token-keyword">import</span> <span class="token-punctuation">{</span> Editor <span class="token-punctuation">}</span> <span class="token-keyword">from</span> <span class="token-string">'@tiptap/core'</span><span class="token-punctuation">;</span>
+<span class="token-keyword">import</span> Collaboration <span class="token-keyword">from</span> <span class="token-string">'@tiptap/extension-collaboration'</span><span class="token-punctuation">;</span>
+<span class="token-keyword">import</span> <span class="token-punctuation">*</span> <span class="token-keyword">as</span> Y <span class="token-keyword">from</span> <span class="token-string">'yjs'</span><span class="token-punctuation">;</span>
+
+<span class="token-comment">// Initialize CRDT document</span>
+<span class="token-keyword">const</span> ydoc <span class="token-operator">=</span> <span class="token-keyword">new</span> <span class="token-function">Y.Doc</span><span class="token-punctuation">(</span><span class="token-punctuation">)</span><span class="token-punctuation">;</span>
+
+<span class="token-keyword">const</span> editor <span class="token-operator">=</span> <span class="token-keyword">new</span> <span class="token-function">Editor</span><span class="token-punctuation">(</span><span class="token-punctuation">{</span>
+  <span class="token-property">extensions</span><span class="token-punctuation">:</span> <span class="token-punctuation">[</span>
+    <span class="token-function">Collaboration.configure</span><span class="token-punctuation">(</span><span class="token-punctuation">{</span>
+      <span class="token-property">document</span><span class="token-punctuation">:</span> ydoc<span class="token-punctuation">,</span>
+    <span class="token-punctuation">}</span><span class="token-punctuation">)</span><span class="token-punctuation">,</span>
+  <span class="token-punctuation">]</span><span class="token-punctuation">,</span>
+<span class="token-punctuation">}</span><span class="token-punctuation">)</span><span class="token-punctuation">;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CSV / Table Block -->
+                <div class="group relative flex items-start -ml-8 mb-8">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle pt-3">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors cursor-grab"><iconify-icon icon="solar:hamburger-menu-linear" width="14"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <div class="flex items-center gap-2 mb-2 text-xs font-medium text-neutral-500 uppercase tracking-widest">
+                            <iconify-icon icon="solar:database-linear" width="14"></iconify-icon>
+                            Performance Metrics (CSV)
+                        </div>
+                        <div class="w-full overflow-x-auto border border-white/[0.05] rounded-lg bg-[#111111]/50">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="text-xs text-neutral-500 uppercase tracking-wider border-b border-white/[0.05] bg-[#0a0a0a]/50">
+                                    <tr>
+                                        <th class="px-4 py-3 font-medium cursor-pointer hover:text-neutral-300 group/th">Environment <iconify-icon icon="solar:alt-arrow-down-linear" class="inline opacity-0 group-hover/th:opacity-100 transition-opacity"></iconify-icon></th>
+                                        <th class="px-4 py-3 font-medium">Load Time (ms)</th>
+                                        <th class="px-4 py-3 font-medium">Memory (MB)</th>
+                                        <th class="px-4 py-3 font-medium">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-neutral-300 divide-y divide-white/[0.02]">
+                                    <tr class="hover:bg-white/[0.02] transition-colors">
+                                        <td class="px-4 py-2.5">Production</td>
+                                        <td class="px-4 py-2.5 font-mono text-xs">145</td>
+                                        <td class="px-4 py-2.5 font-mono text-xs">42.5</td>
+                                        <td class="px-4 py-2.5"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Optimal</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-white/[0.02] transition-colors">
+                                        <td class="px-4 py-2.5">Staging</td>
+                                        <td class="px-4 py-2.5 font-mono text-xs">210</td>
+                                        <td class="px-4 py-2.5 font-mono text-xs">55.0</td>
+                                        <td class="px-4 py-2.5"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Stable</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-white/[0.02] transition-colors">
+                                        <td class="px-4 py-2.5">Local (Dev)</td>
+                                        <td class="px-4 py-2.5 font-mono text-xs">450</td>
+                                        <td class="px-4 py-2.5 font-mono text-xs">120.4</td>
+                                        <td class="px-4 py-2.5"><span class="flex items-center gap-1.5"><div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div> Warning</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JSON Block -->
+                <div class="group relative flex items-start -ml-8 mb-8">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle pt-3">
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                        <button class="text-neutral-600 hover:text-neutral-300 p-0.5 rounded transition-colors cursor-grab"><iconify-icon icon="solar:hamburger-menu-linear" width="14"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1 bg-[#111111]/30 border border-white/[0.05] rounded-xl overflow-hidden p-4 font-mono text-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-sans font-medium text-neutral-500 tracking-widest uppercase">Configuration Node</span>
+                            <span class="text-xs text-neutral-600">Valid JSON</span>
+                        </div>
+                        <div class="pl-2 border-l border-white/5">
+                            <div class="flex items-start text-neutral-300 cursor-pointer hover:bg-white/[0.02] rounded px-1 -mx-1">
+                                <iconify-icon icon="solar:alt-arrow-down-linear" width="14" class="text-neutral-500 mt-1 mr-1"></iconify-icon>
+                                <div><span class="token-punctuation">{</span></div>
+                            </div>
+                            <div class="pl-6 py-0.5">
+                                <span class="token-property">"engine"</span><span class="token-punctuation">:</span> <span class="token-string">"v2.core.tiptap"</span><span class="token-punctuation">,</span>
+                            </div>
+                            <div class="pl-6 py-0.5 flex items-start cursor-pointer hover:bg-white/[0.02] rounded px-1 -mx-1">
+                                <iconify-icon icon="solar:alt-arrow-down-linear" width="14" class="text-neutral-500 mt-1 -ml-5 mr-1"></iconify-icon>
+                                <div>
+                                    <span class="token-property">"features"</span><span class="token-punctuation">:</span> <span class="token-punctuation">{</span>
+                                </div>
+                            </div>
+                            <div class="pl-10 py-0.5">
+                                <span class="token-property">"crdt"</span><span class="token-punctuation">:</span> <span class="token-keyword">true</span><span class="token-punctuation">,</span>
+                            </div>
+                            <div class="pl-10 py-0.5">
+                                <span class="token-property">"offlineSync"</span><span class="token-punctuation">:</span> <span class="token-keyword">true</span>
+                            </div>
+                            <div class="pl-6 py-0.5"><span class="token-punctuation">}</span></div>
+                            <div class="pl-2"><span class="token-punctuation">}</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty Block Hint -->
+                <div class="group relative flex items-center -ml-8">
+                    <div class="w-8 flex-shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 block-handle">
+                        <button class="text-neutral-600 hover:text-white p-0.5 rounded transition-colors"><iconify-icon icon="solar:add-square-linear" width="16"></iconify-icon></button>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-base text-neutral-600 outline-none placeholder:text-neutral-600 empty:before:content-[attr(data-placeholder)] cursor-text" data-placeholder="Press '/' for commands..." contenteditable="true"></p>
+                    </div>
+                </div>
+
+            </article>
+        </div>
+
+        <!-- Command Palette Command Hint (Bottom Right) -->
+        <div class="absolute bottom-6 right-6 hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.05] backdrop-blur-md text-xs text-neutral-500 shadow-xl">
+            <iconify-icon icon="solar:magnifer-linear" width="14"></iconify-icon>
+            Search or jump to...
+            <kbd class="ml-2 font-mono bg-white/10 px-1.5 py-0.5 rounded text-neutral-300">⌘ K</kbd>
+        </div>
+
+    </main>
+
+</body></html>
